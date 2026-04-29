@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queen Nails Studio</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      color: #7b1fa2;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: auto;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #ab47bc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8e24aa;
+    }
+
+    .whatsapp {
+      margin-top: 15px;
+      display: inline-block;
+      text-decoration: none;
+      background: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💜 Queen Nails Studio</h1>
+  <p>Marque seu horário de forma rápida!</p>
+
+  <div class="card">
+    <h3>Agendamento</h3>
+
+    <label>Escolha o serviço:</label>
+    <select id="servico">
+      <option>Gel - R$100</option>
+      <option>Soft Gel - R$90</option>
+      <option>Molde F1 - R$100</option>
+    </select>
+
+    <label>Escolha a data:</label>
+    <input type="date" id="data">
+
+    <label>Escolha o horário:</label>
+    <select id="hora">
+      <option>09:00</option>
+      <option>10:00</option>
+      <option>11:00</option>
+      <option>14:00</option>
+      <option>15:00</option>
+      <option>16:00</option>
+    </select>
+
+    <button onclick="agendar()">Agendar</button>
+  </div>
+</div>
+
+<script>
+  function agendar() {
+    const servico = document.getElementById("servico").value;
+    const data = document.getElementById("data").value;
+    const hora = document.getElementById("hora").value;
+
+    if (!data) {
+      alert("Escolha uma data!");
+      return;
+    }
+
+    const mensagem = `Olá! Quero agendar um horário 💅
+Serviço: ${servico}
+Data: ${data}
+Hora: ${hora}`;
+
+    const numero = "5599999999999"; // 🔴 COLOCA SEU NÚMERO AQUI
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+  </html>
